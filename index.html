@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Specifications -->
+    <title>DEBASISH | AI-OS Personal Portfolio Universe</title>
+    <meta name="description" content="Explore the immersive 3D personal portfolio of Debasish Pradhan, featuring interactive 3D spiral galaxies, synaptic neural networks, cybernetic voice assistant, and secure credentials decryption core.">
+    <meta name="keywords" content="Debasish Pradhan, Portfolio, MERN Stack, AI Engineer, Machine Learning, Deep Learning, Three.js, WebGL, 3D Portfolio, Bhubaneswar">
+    <meta name="author" content="Debasish Pradhan">
+    <meta name="robots" content="index, follow">
+    
+    <!-- OpenGraph Social Sharing Metadata (LinkedIn, WhatsApp, etc.) -->
+    <meta property="og:title" content="DEBASISH | AI-OS Personal Portfolio Universe">
+    <meta property="og:description" content="Explore the 3D personal portfolio of Debasish Pradhan, featuring interactive 3D spiral galaxies, synaptic neural networks, cybernetic voice assistant, and secure credentials decryption core.">
+    <meta property="og:image" content="profile.png">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Cards Metadata -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DEBASISH | AI-OS Personal Portfolio Universe">
+    <meta name="twitter:description" content="Explore the 3D personal portfolio of Debasish Pradhan, featuring interactive 3D spiral galaxies, synaptic neural networks, cybernetic voice assistant, and secure credentials decryption core.">
+    <meta name="twitter:image" content="profile.png">
+    <!-- Google Fonts: Futuristic and Mono styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for futuristic vector icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body class="neural-offline">
+
+    <!-- CANVAS LAYER FOR THREE.JS 3D ENVIRONMENT -->
+    <canvas id="universe-canvas"></canvas>
+
+    <!-- NEURAL LINK CONSENT / SYSTEM BOOT LOADER -->
+    <div id="neural-boot-loader" class="boot-overlay">
+        <div class="boot-center">
+            <div class="holo-core-container">
+                <div class="holo-spinner"></div>
+                <div class="holo-core"></div>
+            </div>
+            <h1 class="boot-title">DEBASISH // AI-OS</h1>
+            <p class="boot-subtitle">COGNITIVE INTERFACE LOADED // PROTOCOL 4D-PORTFOLIO</p>
+            <div class="boot-status-console">
+                <div id="boot-log-line">SYSTEM STATUS: OFFLINE</div>
+            </div>
+            <button id="btn-initiate-neural" class="btn-cyber-primary">
+                <span class="btn-glitch-text">CONNECT TO NEURAL LINK</span>
+                <span class="btn-subtext">ENABLE AUDIO & GRAPHICS DRIVERS</span>
+            </button>
+        </div>
+        <div class="boot-footer">
+            <span>SECURE SEED // DEBASISH_CORE_v2.6.4</span>
+            <span>PORTFOLIO SYSTEM ENGINE © 2026</span>
+        </div>
+    </div>
+
+    <!-- HUD LAYERS (Floating Interfaces) -->
+    <header class="hud-top">
+        <div class="hud-top-left">
+            <div class="system-tag">
+                <span class="pulse-active"></span>
+                <span>DEBASISH_AI_OS // STABLE</span>
+            </div>
+            <div class="telemetry-item hidden-mobile">
+                <span class="label">COORDINATES:</span>
+                <span id="hud-coordinates">X:0.00 Y:0.00 Z:0.00</span>
+            </div>
+        </div>
+        <div class="hud-top-right">
+            <div class="telemetry-item">
+                <span class="label">SYS_LOAD:</span>
+                <span id="hud-sys-load">0.0%</span>
+            </div>
+            <div class="telemetry-item">
+                <span class="label">MEMORY:</span>
+                <span id="hud-sys-mem">128MB / 16GB</span>
+            </div>
+            <div class="telemetry-item">
+                <span id="hud-time">20:00:00</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- FLOATING LEFT DIAGNOSTIC TELEMETRY -->
+    <aside class="hud-left hidden-mobile">
+        <div class="telemetry-box">
+            <div class="box-header">SYSTEM ARCHITECTURE</div>
+            <div class="box-content">
+                <div class="bar-stat">
+                    <span>COGNITION</span>
+                    <div class="progress-bar"><div class="fill" style="width: 92%"></div></div>
+                </div>
+                <div class="bar-stat">
+                    <span>CREATIVITY</span>
+                    <div class="progress-bar"><div class="fill" style="width: 88%"></div></div>
+                </div>
+                <div class="bar-stat">
+                    <span>SYNAPSE SPEED</span>
+                    <div class="progress-bar"><div class="fill" style="width: 95%"></div></div>
+                </div>
+            </div>
+        </div>
+        <div class="telemetry-box">
+            <div class="box-header">QUANTUM FEED</div>
+            <div class="box-content font-mono tiny-text" id="quantum-telemetry-feed">
+                Initializing feed connection...<br>
+                Subsystem listening on port 8080...<br>
+                Cognitive telemetry stream locked...
+            </div>
+        </div>
+    </aside>
+
+    <!-- FLOATING RIGHT AI ASSISTANT MINI ORB -->
+    <div id="ai-assistant-dock" class="assistant-docked">
+        <div class="orb-container">
+            <canvas id="assistant-orb-canvas"></canvas>
+            <div class="orb-ring"></div>
+        </div>
+        <div class="assistant-label">
+            <span>DEVI_AI</span>
+            <small>ONLINE</small>
+        </div>
+    </div>
+
+    <!-- MAIN HOLOGRAPHIC DOCK NAVIGATION -->
+    <nav class="hud-bottom-dock">
+        <button class="dock-item active" data-target="command">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>COMMAND CENTER</span>
+        </button>
+        <button class="dock-item" data-target="universe">
+            <i class="fa-solid fa-earth-asia"></i>
+            <span>PROJECT UNIVERSE</span>
+        </button>
+        <button class="dock-item" data-target="skills">
+            <i class="fa-solid fa-network-wired"></i>
+            <span>SKILLS MATRIX</span>
+        </button>
+        <button class="dock-item" data-target="vault">
+            <i class="fa-solid fa-vault"></i>
+            <span>MEMORY VAULT</span>
+        </button>
+    </nav>
+
+    <!-- SCREEN INTERFACES (Glassmorphic Pages) -->
+    <main id="os-workspace">
+
+        <!-- 1. AI COMMAND CENTER -->
+        <section id="section-command" class="os-section active-section">
+            <div class="workspace-grid grid-2col">
+                <div class="glass-panel profile-hologram">
+                    <div class="panel-scanner"></div>
+                    <div class="profile-avatar-container">
+                        <!-- Holographic avatar with revolving data rings -->
+                        <div class="avatar-ring ring-outer"></div>
+                        <div class="avatar-ring ring-middle"></div>
+                        <div class="avatar-ring ring-inner"></div>
+                        <div class="avatar-scan-ring"></div>
+                        <div class="avatar-glow-pulse"></div>
+                        <div class="avatar-scanlines"></div>
+                        <div class="avatar-particles-container"></div>
+                        <div class="avatar-face">
+                            <img src="profile.png" alt="Debasish Pradhan" class="profile-image">
+                        </div>
+                    </div>
+                    <h2 class="profile-name">DEBASISH PRADHAN</h2>
+                    <p class="profile-title font-mono"><span class="highlight">// AI ENGINEER & FULL-STACK ARCHITECT</span></p>
+                    <div class="status-indicator font-mono">
+                        <span>STATUS: </span><span class="status-text glow-green">COGNITIVE_ACTIVE</span>
+                    </div>
+                    <!-- Futuristic Floating Social Links -->
+                    <div class="profile-social-links">
+                        <a href="https://linkedin.com/in/debasish-pradhan-a142b2329" target="_blank" class="social-icon-btn" title="LinkedIn Protocol"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://github.com/Debasishpradhan18" target="_blank" class="social-icon-btn" title="GitHub Core"><i class="fa-brands fa-github"></i></a>
+                        <a href="mailto:debasishpradhan826@gmail.com" class="social-icon-btn" title="Email Correspond"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="glass-panel system-diagnostics">
+                    <div class="panel-header">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span>CENTRAL CORE CONSOLE</span>
+                    </div>
+                    <div class="panel-body flex-col justify-between">
+                        <div class="terminal-shell">
+                            <div class="terminal-line"><span class="t-prompt">visitor@debasish-ai:~$</span> cat bio.txt</div>
+                            <div class="terminal-output typing-bio font-mono">
+                                Loading biological log...<br>
+                                Computer Science Student and Developer located in India.<br>
+                                Focused on deep learning, full-stack application development, and interactive digital interfaces.<br>
+                                Bridging creative design with data-driven machine learning algorithms.<br>
+                                "The best way to predict the future is to build it."
+                            </div>
+                        </div>
+                        <div class="core-capabilities">
+                            <h3 class="cap-header font-mono">COGNITIVE EXPERTISE:</h3>
+                            <div class="cap-tags">
+                                <span class="cap-tag"><i class="fa-brands fa-react text-cyan"></i> React Stack</span>
+                                <span class="cap-tag"><i class="fa-brands fa-python text-purple"></i> Deep Learning</span>
+                                <span class="cap-tag"><i class="fa-solid fa-database text-green"></i> MERN Stack</span>
+                                <span class="cap-tag"><i class="fa-solid fa-chart-line text-gold"></i> Data Visualizations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PROJECT UNIVERSE DETAILS -->
+        <section id="section-universe" class="os-section">
+            <div class="universe-navigation-helper">
+                <i class="fa-solid fa-circle-info"></i> Double-click floating world spheres or select below to activate holographic portals
+            </div>
+            
+
+
+            <!-- Manual Project Selector for Non-3D interaction backup -->
+            <div class="manual-project-selector">
+                <button class="selector-btn" data-project="0">AI-OS FOR HUMAN</button>
+                <button class="selector-btn" data-project="1">JOB BOARD CORE</button>
+                <button class="selector-btn" data-project="2">EXPENSE TRACKER WITH AI</button>
+                <button class="selector-btn" data-project="3">IPL ANALYTICS PIPELINE</button>
+                <button class="selector-btn" data-project="4">WEB DEV TUTORIALS</button>
+            </div>
+        </section>
+
+        <!-- 3. SKILLS MATRIX -->
+        <section id="section-skills" class="os-section">
+            <div class="skills-layout-grid">
+                <!-- Three.js neural canvas is drawn in background, this floating glass panel is the interface overlay -->
+                <div class="glass-panel skill-analytics-panel" id="skill-details-panel">
+                    <div class="panel-scanner"></div>
+                    <div class="panel-header">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <span>SKILL ANALYTICS CAPABILITY</span>
+                    </div>
+                    <div class="panel-body font-mono">
+                        <div id="skill-default-prompt">
+                            <i class="fa-solid fa-circle-nodes pulse-active"></i>
+                            <p>SELECT A TECHNOLOGY SPHERE IN THE 3D ORBIT TO DECRYPT EXPERTISE STATISTICS.</p>
+                        </div>
+                        <div id="skill-stats-display" class="hidden-panel">
+                            <h2 id="skill-title">SKILL_NAME</h2>
+                            <div class="stat-progress-bar-group mt-20">
+                                <div class="flex justify-between">
+                                    <span>PROFICIENCY</span>
+                                    <span id="skill-proficiency-val">80%</span>
+                                </div>
+                                <div class="progress-bar"><div class="fill" id="skill-proficiency-bar" style="width: 80%"></div></div>
+                            </div>
+                            
+                            <div class="skill-meta-details mt-20">
+                                <div class="meta-row">
+                                    <span class="label">INTEGRATION INDEX:</span>
+                                    <span id="skill-integration">HIGH</span>
+                                </div>
+                                <div class="meta-row">
+                                    <span class="label">APPLICATIONS BUILT:</span>
+                                    <span id="skill-count">5+ SYSTEMS</span>
+                                </div>
+                            </div>
+                            
+                            <div class="skill-blurb mt-20 text-justify">
+                                <span class="highlight">SYSTEM REPORT:</span>
+                                <p id="skill-description">Decrypted description of skill usage and practical proficiency.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MEMORY VAULT -->
+        <section id="section-vault" class="os-section">
+            <div class="vault-workspace grid-2col-unequal">
+                <div class="glass-panel vault-navigation">
+                    <div class="panel-header">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>SECURITY ACCESS PORTAL</span>
+                    </div>
+                    <div class="panel-body flex-col gap-10">
+                        <button class="vault-nav-btn active" data-vault-tab="profile">
+                            <i class="fa-solid fa-address-card"></i> BIOMETRIC LOGS
+                        </button>
+                        <button class="vault-nav-btn" data-vault-tab="experience">
+                            <i class="fa-solid fa-timeline"></i> TIMELINE MATRIX
+                        </button>
+                        <button class="vault-nav-btn" data-vault-tab="achievements">
+                            <i class="fa-solid fa-trophy"></i> CERTIFICATIONS & TROPHIES
+                        </button>
+                        <button class="vault-nav-btn" data-vault-tab="github">
+                            <i class="fa-brands fa-github-alt"></i> GIT ACTIVITY CORE
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-panel vault-content-display">
+                    <div class="panel-scanner"></div>
+                    
+                    <!-- TAB 1: BIOMETRIC LOGS -->
+                    <div id="vault-tab-profile" class="vault-tab-panel active-tab">
+                        <div class="panel-header"><i class="fa-solid fa-folder-open"></i> DECRYPTED BIOMETRICS // RESUME</div>
+                        <div class="panel-body font-mono scroll-y max-h-400">
+                            <div class="biometric-row">
+                                <span class="label">SUBJECT:</span>
+                                <span>DEBASISH PRADHAN</span>
+                            </div>
+                            <div class="biometric-row">
+                                <span class="label">DESIGNATION:</span>
+                                <span>AI ARCHITECT / ENGINEER IN TRAINING</span>
+                            </div>
+                            <div class="biometric-row font-mono">
+                                <span class="label">ACADEMICS:</span>
+                                <span>BACHELORS IN COMPUTER SCIENCE & ENGINEERING</span>
+                            </div>
+                            <div class="biometric-row">
+                                <span class="label">OPERATIONAL HUBS:</span>
+                                <span>MERN STACK, MACHINE LEARNING, DATA ANALYSIS</span>
+                            </div>
+                            <div class="biometric-row">
+                                <span class="label">COGNITIVE HUB:</span>
+                                <span>BHUBANESWAR, ODISHA, INDIA</span>
+                            </div>
+                            <div class="biometric-row">
+                                <span class="label">SECURE CORRESPOND:</span>
+                                <a href="mailto:debasishpradhan826@gmail.com" class="highlight">debasishpradhan826@gmail.com</a>
+                            </div>
+                            <div class="biometric-row">
+                                <span class="label">LINKEDIN COGNITIVE:</span>
+                                <a href="https://linkedin.com/in/debasish-pradhan-a142b2329" target="_blank" class="highlight">linkedin.com/in/debasish-pradhan</a>
+                            </div>
+                            <div class="biometric-row">
+                                <span class="label">GITHUB CORE:</span>
+                                <a href="https://github.com/Debasishpradhan18" target="_blank" class="highlight">github.com/Debasishpradhan18</a>
+                            </div>
+                            <div class="biometric-row">
+                                <span class="label">ENCRYPTED DATA:</span>
+                                <span>RESUME.PDF [SECURE LOCK]</span>
+                            </div>
+                            <div class="mt-30">
+                                <button class="btn-cyber-primary" id="btn-download-resume">
+                                    <i class="fa-solid fa-download"></i> DOWNLOAD SECURE CV DATA
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: TIMELINE MATRIX -->
+                    <div id="vault-tab-experience" class="vault-tab-panel">
+                        <div class="panel-header"><i class="fa-solid fa-timeline"></i> DECRYPTED CHRONOLOGICAL MATRIX</div>
+                        <div class="panel-body scroll-y max-h-400">
+                            <div class="cyber-timeline">
+                                <div class="timeline-node">
+                                    <div class="node-bullet"></div>
+                                    <div class="node-header">
+                                        <span class="node-date">2023 - 2027</span>
+                                        <h3 class="node-title">COMPUTER SCIENCE & ENGINEERING</h3>
+                                        <span class="node-org font-mono">B.Tech Degree Specialization</span>
+                                    </div>
+                                    <p class="node-desc font-mono">Acquiring foundational computer science training, algorithm design, artificial intelligence systems, and web tech integrations.</p>
+                                </div>
+                                <div class="timeline-node">
+                                    <div class="node-bullet"></div>
+                                    <div class="node-header">
+                                        <span class="node-date">2024</span>
+                                        <h3 class="node-title">FULL-STACK DEVELOPER PRACTITIONER</h3>
+                                        <span class="node-org font-mono">Personal Innovations & Labs</span>
+                                    </div>
+                                    <p class="node-desc font-mono">Architected and deployed full-scale responsive MERN software suites, customized AI Operating Environments, and cloud database modules.</p>
+                                </div>
+                                <div class="timeline-node">
+                                    <div class="node-bullet"></div>
+                                    <div class="node-header">
+                                        <span class="node-date">2024 - 2025</span>
+                                        <h3 class="node-title">AI & DATA VISUALIZATION RESEARCHER</h3>
+                                        <span class="node-org font-mono">Open-Source Contributions</span>
+                                    </div>
+                                    <p class="node-desc font-mono">Executed analytical queries and visual dashboards utilizing Tableau and python packages for data forecasting (e.g., IPL Analytics Dashboard).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: CERTIFICATIONS -->
+                    <div id="vault-tab-achievements" class="vault-tab-panel">
+                        <div class="panel-header"><i class="fa-solid fa-award"></i> ENCRYPTED DEEDS // RECORDINGS</div>
+                        <div class="panel-body scroll-y max-h-400 font-mono">
+                            <div class="cert-grid">
+                                <div class="cert-card">
+                                    <div class="cert-icon"><i class="fa-solid fa-microchip"></i></div>
+                                    <div class="cert-info">
+                                        <h4>Machine Learning Specialist</h4>
+                                        <span class="issuer">Authorized Core Provider</span>
+                                    </div>
+                                </div>
+                                <div class="cert-card">
+                                    <div class="cert-icon"><i class="fa-brands fa-react"></i></div>
+                                    <div class="cert-info">
+                                        <h4>MERN Stack Practitioner</h4>
+                                        <span class="issuer">Cloud Integration Authority</span>
+                                    </div>
+                                </div>
+                                <div class="cert-card">
+                                    <div class="cert-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                                    <div class="cert-info">
+                                        <h4>Tableau Data Analyst</h4>
+                                        <span class="issuer">Business Intelligence Core</span>
+                                    </div>
+                                </div>
+                                <div class="cert-card">
+                                    <div class="cert-icon"><i class="fa-solid fa-code"></i></div>
+                                    <div class="cert-info">
+                                        <h4>Advanced Python Programming</h4>
+                                        <span class="issuer">Algorithmic Design Agency</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: GIT ACTIVITY CORE -->
+                    <div id="vault-tab-github" class="vault-tab-panel">
+                        <div class="panel-header"><i class="fa-brands fa-github-alt"></i> GIT ACTIVITY CENTRAL COMMAND</div>
+                        <div class="panel-body font-mono">
+                            <div class="git-metrics-grid">
+                                <div class="metric-card">
+                                    <span class="metric-val">340+</span>
+                                    <span class="metric-lbl">TOTAL COMMITS</span>
+                                </div>
+                                <div class="metric-card">
+                                    <span class="metric-val">15+</span>
+                                    <span class="metric-lbl">SYSTEM REPOSITORIES</span>
+                                </div>
+                                <div class="metric-card">
+                                    <span class="metric-val">99.8%</span>
+                                    <span class="metric-lbl">UPTIME INTEGRATION</span>
+                                </div>
+                            </div>
+                            <div class="git-contribution-map-title mt-20">COGNITIVE COMMIT PATTERNS:</div>
+                            <!-- Mock commit contribution grid for high visual impact -->
+                            <div class="git-matrix-grid-visual" id="mock-git-grid">
+                                <!-- Generated Dynamically by JS -->
+                            </div>
+                            <div class="flex justify-between tiny-text text-muted mt-10">
+                                <span>SYS_OFFLINE_STATE</span>
+                                <span>MAX_COGNITIVE_OUTPUT</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FULLSCREEN HOLOGRAPHIC PROJECT PORTAL OVERLAY (ROOT-LEVEL VIEWPORT ACCURATE) -->
+    <div id="project-portal-overlay" class="portal-overlay hidden-panel">
+        <div class="glass-panel portal-panel">
+            <button class="portal-close-btn" id="btn-close-portal" onclick="if(window.UniverseScene) window.UniverseScene.closeProjectPortal();"><i class="fa-solid fa-xmark"></i></button>
+            <div class="panel-scanner"></div>
+            
+            <div class="portal-header">
+                <span class="portal-category font-mono" id="portal-project-tech">MERN // AI</span>
+                <h2 class="portal-title" id="portal-project-title">PROJECT_NAME</h2>
+            </div>
+            
+            <div class="portal-content grid-2col">
+                <div class="portal-visual">
+                    <div class="hologram-projection">
+                        <i class="fa-solid fa-cubes-force" id="portal-project-icon"></i>
+                        <div class="beam"></div>
+                    </div>
+                </div>
+                <div class="portal-info font-mono">
+                    <h3 class="info-subheader">SYSTEM DIAGNOSTICS:</h3>
+                    <p class="project-description text-justify" id="portal-project-description">
+                        Loading detailed description of this planetary world...
+                    </p>
+                    
+                    <h3 class="info-subheader mt-20">SYSTEM DEPENDENCIES:</h3>
+                    <div class="tech-stack-list" id="portal-project-stack">
+                        <!-- Dynamically Rendered -->
+                    </div>
+                    
+                    <div class="portal-actions mt-30">
+                        <a href="#" target="_blank" class="btn-cyber-primary text-center" id="portal-link-code">
+                            <i class="fa-brands fa-github"></i> ACCESS CODE
+                        </a>
+                        <a href="#" target="_blank" class="btn-cyber-outline text-center" id="portal-link-live">
+                            <i class="fa-solid fa-satellite-dish"></i> CONNECT INTERNET PROTOCOL
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN HOLOGRAPHIC RESUME DECRYPTION PORTAL -->
+    <div id="resume-portal-overlay" class="portal-overlay hidden-panel">
+        <div class="glass-panel portal-panel resume-portal-panel">
+            <button class="portal-close-btn" id="btn-close-resume-portal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="panel-scanner"></div>
+            
+            <div class="portal-header">
+                <span class="portal-category font-mono">SECURE ARCHIVE // BIO_PAYLOAD</span>
+                <h2 class="portal-title">RESUME DECRYPTION PORTAL</h2>
+            </div>
+            
+            <div class="portal-content grid-2col">
+                <!-- Holographic Preview Area -->
+                <div class="portal-visual resume-hologram-visual">
+                    <div class="hologram-projection resume-projector">
+                        <!-- Holographic miniature resume frame -->
+                        <div class="resume-mini-mockup">
+                            <div class="mock-header"></div>
+                            <div class="mock-row short"></div>
+                            <div class="mock-row"></div>
+                            <div class="mock-row medium"></div>
+                            <div class="mock-grid">
+                                <div class="mock-cell"></div>
+                                <div class="mock-cell"></div>
+                            </div>
+                            <div class="mock-row"></div>
+                            <div class="mock-row medium"></div>
+                            <div class="mock-row short"></div>
+                            <!-- Sweeping cyan scanline -->
+                            <div class="resume-scanline"></div>
+                        </div>
+                        <div class="beam"></div>
+                    </div>
+                    <div class="system-orb-diagnostics font-mono mt-20">
+                        <div>DECRYPTION FEED: <span class="glow-green">SECURE</span></div>
+                        <div>DOWNLOADS REGISTERED: <span class="glow-cyan" id="resume-download-counter">00</span></div>
+                    </div>
+                </div>
+                
+                <!-- Action / Selector Area -->
+                <div class="portal-info font-mono">
+                    <h3 class="info-subheader">SECURITY LOGS TRANSACTION:</h3>
+                    <p class="project-description text-justify">
+                        Biometric validation cleared. Access to Debasish's engineering files and professional qualifications has been authorized. Select the transmission protocol below to retrieve the credentials payload.
+                    </p>
+                    
+                    <h3 class="info-subheader mt-20">PAYLOAD METADATA:</h3>
+                    <div class="biometric-row">
+                        <span class="label">FILE_FORMAT:</span>
+                        <span>PDF / DEC-HTML5</span>
+                    </div>
+                    <div class="biometric-row">
+                        <span class="label">SHA256_HASH:</span>
+                        <span>d85e744e27f9175402a...8a12</span>
+                    </div>
+                    <div class="biometric-row">
+                        <span class="label">TRANSACTION_ID:</span>
+                        <span id="resume-transaction-id" class="text-cyan">CV_TX_8249</span>
+                    </div>
+                    
+                    <div class="portal-actions mt-30 flex-col gap-10">
+                        <button class="btn-cyber-primary text-center w-full" id="btn-download-pdf-protocol">
+                            <i class="fa-solid fa-file-pdf"></i> OFFLINE PDF PROTOCOL
+                        </button>
+                        <button class="btn-cyber-outline text-center w-full" id="btn-open-web-protocol">
+                            <i class="fa-solid fa-satellite-dish"></i> CONNECT LIVE WEB TIMELINE
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FULLSCREEN HOLOGRAPHIC AI ASSISTANT PANEL OVERLAY -->
+    <div id="ai-assistant-overlay" class="hud-overlay hidden-panel">
+        <div class="glass-panel assistant-fullscreen-panel">
+            <button class="portal-close-btn" id="btn-close-assistant"><i class="fa-solid fa-xmark"></i></button>
+            <div class="panel-scanner"></div>
+            
+            <div class="assistant-layout grid-2col-unequal">
+                <div class="assistant-orb-large">
+                    <div class="pulsing-hologram-beam"></div>
+                    <canvas id="large-assistant-orb-canvas"></canvas>
+                    <div class="system-orb-diagnostics font-mono">
+                        <div>DEVI_AI CORE: <span class="glow-green">ONLINE</span></div>
+                        <div>VOICE FEED: <span class="glow-green">SYNTHESIZED</span></div>
+                        <div id="devi-speaking-indicator">VOICE IDLE</div>
+                    </div>
+                </div>
+                
+                <div class="assistant-dialogue flex-col justify-between font-mono">
+                    <div class="dialogue-header">
+                        <h2>DEVI // ARTIFICIAL GUIDE</h2>
+                        <p class="tiny-text text-muted">COGNITIVE COMPASS INTEGRATED</p>
+                    </div>
+                    
+                    <div class="dialogue-chat-area" id="devi-chat-history">
+                        <div class="chat-bubble devi">
+                            [DEVI]: Welcome back, User. I am your guide inside the digital portfolio universe of Debasish. You can ask me questions about his projects, skills, or operational objectives. Ready for cognitive link activation.
+                        </div>
+                    </div>
+                    
+                    <div class="dialogue-input-area">
+                        <div class="quick-prompts-row scroll-x">
+                            <button class="quick-prompt-btn">Who is Debasish?</button>
+                            <button class="quick-prompt-btn">Explain AI-OS Operating Environment</button>
+                            <button class="quick-prompt-btn">Explain Job Board Matching Core</button>
+                            <button class="quick-prompt-btn">Explain Expense Tracker with AI</button>
+                            <button class="quick-prompt-btn">Explain IPL Analytics Pipeline</button>
+                            <button class="quick-prompt-btn">Explain Web Dev Tutorial Projects</button>
+                            <button class="quick-prompt-btn">Show me his best skills</button>
+                            <button class="quick-prompt-btn">What are his future goals?</button>
+                            <button class="quick-prompt-btn">What experience does he have?</button>
+                            <button class="quick-prompt-btn">Show certifications</button>
+                            <button class="quick-prompt-btn">View GitHub activity</button>
+                            <button class="quick-prompt-btn">What are his key strengths?</button>
+                        </div>
+                        <form id="devi-chat-form" class="flex gap-10 mt-10">
+                            <input type="text" id="devi-input" placeholder="INPUT QUANTUM COMMAND OR QUESTION..." autocomplete="off">
+                            <button type="button" id="btn-devi-mic" class="btn-cyber-outline" title="Voice Recognition Link"><i class="fa-solid fa-microphone"></i></button>
+                            <button type="button" id="btn-devi-mute" class="btn-cyber-outline" title="Toggle AI Voice Output"><i class="fa-solid fa-volume-high text-cyan"></i></button>
+                            <button type="submit" class="btn-cyber-primary"><i class="fa-solid fa-chevron-right"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO / SFX ENGINE HOOK -->
+    <div class="audio-feedback-engine">
+        <!-- Audio elements omitted as we synthesize high-fidelity UI click and hum sounds in runtime via Web Audio API -->
+    </div>
+
+    <!-- SCRIPT LINKAGES: Three.js for 3D graphics, GSAP for state interpolations and animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Modular Subsystems -->
+    <script src="js/main.js"></script>
+    <script src="js/universe.js"></script>
+    <script src="js/matrix.js"></script>
+    <script src="js/vault.js"></script>
+    <script src="js/assistant.js"></script>
+
+</body>
+</html>
