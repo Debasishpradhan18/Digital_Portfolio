@@ -1656,73 +1656,232 @@ body, html {
         display: none !important;
     }
     
+    /* 1. Reset Workspace and Section Scroll Constraints */
     #os-workspace {
-        left: 20px; /* Reset on mobile since sidebar is hidden */
-        right: 20px;
-        bottom: 110px;
+        left: 15px !important;
+        right: 15px !important;
+        top: 55px !important;
+        bottom: 105px !important;
+        height: calc(100% - 160px) !important;
     }
     
-    .grid-2col, .grid-2col-unequal {
-        grid-template-columns: 1fr;
-        height: auto;
-        overflow-y: auto;
+    .os-section {
+        display: block !important;
+        overflow-y: auto !important;
+        height: 100% !important;
+        padding-bottom: 40px !important;
+        pointer-events: auto !important;
+        -webkit-overflow-scrolling: touch;
     }
     
-    .workspace-grid {
-        height: 100%;
-        overflow-y: auto;
+    /* 2. Flatten 3D Perspective Transforms to Prevent Screen Edge Clipping */
+    .glass-panel,
+    .profile-hologram,
+    .system-diagnostics,
+    .skill-analytics-panel,
+    .vault-navigation,
+    .vault-content-display {
+        transform: none !important;
+        transition: none !important;
+    }
+    
+    .profile-hologram:hover,
+    .system-diagnostics:hover,
+    .skill-analytics-panel:hover,
+    .vault-navigation:hover,
+    .vault-content-display:hover {
+        transform: none !important;
+    }
+    
+    /* 3. Re-structure Grids into Fluid Vertical Layouts */
+    .workspace-grid,
+    .grid-2col,
+    .grid-2col-unequal,
+    .vault-workspace {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        gap: 15px !important;
     }
     
     .glass-panel {
-        height: auto;
+        height: auto !important;
+        padding: 0 !important;
     }
     
+    /* 4. Compact Profile Card & Avatar Dimensions */
+    .profile-hologram {
+        padding: 20px !important;
+    }
+    
+    .profile-avatar-container {
+        width: 100px !important;
+        height: 100px !important;
+        margin-top: 0 !important;
+        margin-bottom: 15px !important;
+        transform: none !important;
+    }
+    
+    .profile-name {
+        font-size: 1.4rem !important;
+        letter-spacing: 2px !important;
+        margin-bottom: 5px !important;
+    }
+    
+    .profile-title {
+        font-size: 10px !important;
+        margin-bottom: 12px !important;
+    }
+    
+    .profile-social-links {
+        margin-top: 15px !important;
+        gap: 12px !important;
+    }
+    
+    .social-icon-btn {
+        width: 32px !important;
+        height: 32px !important;
+        font-size: 14px !important;
+    }
+    
+    /* 5. Central Console & Capability Adjustments */
+    .system-diagnostics {
+        padding: 0 !important;
+    }
+    
+    .terminal-shell {
+        padding: 12px !important;
+        margin-bottom: 12px !important;
+    }
+    
+    /* 6. Compact Vault Navigation Grid (2x2 Layout) */
+    .vault-navigation .panel-body {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+        padding: 12px !important;
+    }
+    
+    .vault-nav-btn {
+        margin-bottom: 0 !important;
+        padding: 8px 10px !important;
+        font-size: 8px !important;
+        letter-spacing: 1px !important;
+        clip-path: none !important;
+        border-radius: 4px !important;
+        border-left: 2px solid rgba(0, 240, 255, 0.2) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        height: 36px !important;
+    }
+    
+    .vault-nav-btn:hover,
+    .vault-nav-btn.active {
+        padding-left: 10px !important;
+        border-left: 2px solid var(--neon-cyan) !important;
+    }
+    
+    /* 7. Bottom Navigation Dock Sizing */
     .hud-bottom-dock {
-        width: calc(100% - 40px);
-        justify-content: space-around;
-        padding: 5px;
+        width: calc(100% - 30px) !important;
+        justify-content: space-around !important;
+        padding: 4px !important;
+        bottom: 15px !important;
     }
     
     .dock-item {
-        min-width: unset;
-        padding: 8px;
-        flex-grow: 1;
+        min-width: unset !important;
+        padding: 8px !important;
+        flex-grow: 1 !important;
     }
     
     .dock-item span {
-        display: none;
+        display: none !important;
+    }
+    
+    /* 8. Skills Analytics panel & Certifications */
+    .skills-layout-grid {
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
     }
     
     .cert-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+    
+    /* 9. Fullscreen Project Portal and Resume Decryption Portal */
+    .portal-panel {
+        width: 95% !important;
+        height: 92% !important;
     }
     
     .portal-content {
-        grid-template-columns: 1fr;
-        overflow-y: auto;
+        grid-template-columns: 1fr !important;
+        overflow-y: auto !important;
+        padding: 15px !important;
     }
     
     .portal-visual {
-        border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        padding-bottom: 20px;
-        margin-bottom: 20px;
+        border-right: none !important;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.08) !important;
+        padding-bottom: 15px !important;
+        margin-bottom: 15px !important;
+    }
+    
+    .resume-projector {
+        height: 200px !important;
+    }
+    
+    .resume-mini-mockup {
+        width: 110px !important;
+        height: 140px !important;
+    }
+    
+    .portal-actions {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+    
+    /* 10. Fullscreen AI Guide Dialogue Panel */
+    .assistant-fullscreen-panel {
+        width: 95% !important;
+        height: 95% !important;
     }
     
     .assistant-layout {
-        grid-template-columns: 1fr;
-        overflow-y: auto;
+        grid-template-columns: 1fr !important;
+        overflow-y: auto !important;
     }
     
     .assistant-orb-large {
-        border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        padding: 20px;
+        border-right: none !important;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.08) !important;
+        padding: 15px !important;
     }
     
     #large-assistant-orb-canvas {
-        width: 120px;
-        height: 120px;
+        width: 110px !important;
+        height: 110px !important;
+    }
+    
+    .system-orb-diagnostics {
+        margin-top: 15px !important;
+    }
+    
+    .assistant-dialogue {
+        padding: 15px !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    
+    .dialogue-chat-area {
+        height: 180px !important;
+        flex: none !important;
+        margin-bottom: 12px !important;
     }
 }
 
